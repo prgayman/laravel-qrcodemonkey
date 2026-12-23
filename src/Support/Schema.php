@@ -51,6 +51,15 @@ class Schema
     ];
   }
 
+  public static function nano()
+  {
+    return [
+      "android" => "nano:",
+      "web" => "nano:",
+      "ios" => "nano:",
+    ];
+  }
+
   public static function location()
   {
     return [

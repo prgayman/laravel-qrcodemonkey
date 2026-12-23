@@ -72,9 +72,19 @@ echo $qrcode;
 ```php
 $generate = new CustomeGenerate();
 /**
-* @param string $type [ phone,sms, email, text, url, location,  wifi, bitcoin, event]
+* @param string $type [ phone,sms, email, text, url, location,  wifi, bitcoin, nano, event]
 */
 $qrcode->setType($type);
+```
+
+Example data for the `nano` (XNO) type, which follows the Nano URI scheme `nano:<address>?amount=<raw>&label=<label>&message=<message>` (the amount is in raw, 1 XNO = 10^30 raw, so pass it as a string):
+
+```php
+$qrcode->setType("nano")->setData([
+    "address" => "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+    "amount" => "1000000000000000000000000000000", // 1 XNO
+    "label" => "Donation",
+]);
 ```
 
 2. Set Platform (Optional) default value (web)

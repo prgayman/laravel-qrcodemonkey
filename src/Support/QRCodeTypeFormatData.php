@@ -166,6 +166,37 @@ class QRCodeTypeFormatData
 
 
   /**
+   * Format nano (XNO) text
+   * Follows the Nano URI scheme: nano:<address>[?amount=<raw>][&label=<label>][&message=<message>]
+   * https://docs.nano.org/integration-guides/the-basics/
+   * @param string $platform 
+   * @param array $data 
+   *  - address required (nano_...)
+   *  - amount optional, in raw (1 XNO = 10^30 raw), passed as a string
+   *  - label optional
+   *  - message optional
+   * 
+   * @return string 
+   */
+  public static function nano($data, $platform = "web")
+  {
+    $queryData = [];
+    if (isset($data['amount'])) {
+      $queryData["amount"] = $data["amount"];
+    }
+    if (isset($data['label'])) {
+      $queryData["label"] = $data["label"];
+    }
+    if (isset($data['message'])) {
+      $queryData["message"] = $data["message"];
+    }
+
+    $schema = Schema::nano()[$platform];
+    $query = http_build_query($queryData, '', '&', PHP_QUERY_RFC3986);
+    return $schema . $data['address'] . ($query !== '' ? '?' . $query : '');
+  }
+
+  /**
    * Format sms text
    * @param string $platform 
    * @param array $data 
