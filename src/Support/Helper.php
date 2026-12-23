@@ -27,7 +27,7 @@ class Helper
    */
   public static function getSupportedTypes()
   {
-    return ["phone", "sms", "email", "text", "url", "location",  "wifi", "bitcoin", "event"];
+    return ["phone", "sms", "email", "text", "url", "location",  "wifi", "bitcoin", "nano", "event"];
   }
 
   /**

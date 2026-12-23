@@ -14,7 +14,7 @@ class CustomeGenerate
   use Api, ApiConfig;
   /**
    * Type QRCode 
-   *  Types [phone,sms,geo,url,text,location,wifi,vcard,email,bitcoin]
+   *  Types [phone,sms,geo,url,text,location,wifi,vcard,email,bitcoin,nano]
    */
   private $type = "text";
 
